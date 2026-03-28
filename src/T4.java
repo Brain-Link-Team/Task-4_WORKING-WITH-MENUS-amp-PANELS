@@ -5,12 +5,12 @@ public class T4 {
 
     public T4() {
 
-        JFrame C = new JFrame("T4");
+        JFrame frame = new JFrame("T4");
 
-        C.setSize(750,750);
+        frame.setSize(750,750);
 
 
-        C.setLayout(new BorderLayout());
+        frame.setLayout(new BorderLayout());
 
         JPanel P1 = new JPanel();
         JPanel P2 = new JPanel();
@@ -21,7 +21,7 @@ public class T4 {
         P3.setBackground(Color.YELLOW);
 
 
-        C.add(P1, BorderLayout.NORTH);
+        frame.add(P1, BorderLayout.NORTH);
 
         JMenuBar MENU1 = new JMenuBar();
 
@@ -38,20 +38,20 @@ public class T4 {
 
         MENU1.add(M2);
 
-        C.add(P2, BorderLayout.CENTER);
+        frame.add(P2, BorderLayout.CENTER);
 
         G1.addActionListener(e -> {
-            C.getContentPane().removeAll();
-            C.add(P1, BorderLayout.CENTER);
+            frame.getContentPane().removeAll();
+            frame.add(P1, BorderLayout.CENTER);
 
-            C.revalidate();
+            frame.revalidate();
         });
 
         G2.addActionListener(e -> {
-            C.getContentPane().removeAll();
-            C.add(P2, BorderLayout.CENTER);
+            frame.getContentPane().removeAll();
+            frame.add(P2, BorderLayout.CENTER);
 
-            C.revalidate();
+            frame.revalidate();
         });
 
         G3.addActionListener(e -> {
@@ -59,7 +59,7 @@ public class T4 {
 
         });
 
-        C.setVisible(true);
+        frame.setVisible(true);
     }
 
 
