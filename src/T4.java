@@ -1,67 +1,65 @@
-import javax.swing.*;
 import java.awt.*;
+import javax.swing.*;
 
 public class T4 {
 
     public T4() {
-
         JFrame frame = new JFrame("T4");
 
-        frame.setSize(750,750);
-
+        frame.setSize(750, 750);
 
         frame.setLayout(new BorderLayout());
 
-        JPanel P1 = new JPanel();
-        JPanel P2 = new JPanel();
-        JPanel P3 = new JPanel();
+        JPanel Panel1 = new JPanel();
+        JPanel Panel2 = new JPanel();
+        JPanel Panel3 = new JPanel();
 
-        P1.setBackground(Color.GRAY);
-        P2.setBackground(Color.RED);
-        P3.setBackground(Color.YELLOW);
+        Panel1.setBackground(Color.GRAY);
+        Panel2.setBackground(Color.RED);
+        Panel3.setBackground(Color.YELLOW);
 
+        frame.add(Panel1, BorderLayout.NORTH);
 
-        frame.add(P1, BorderLayout.NORTH);
+        JMenuBar menuBar = new JMenuBar();
 
-        JMenuBar MENU1 = new JMenuBar();
+        JMenu menu = new JMenu("MENU");
 
+        JMenuItem mItem1 = new JMenuItem("Blue Panel");
+        JMenuItem mItem2 = new JMenuItem("Red Panel");
+        JMenuItem mItem3 = new JMenuItem("Exit");
 
-        JMenu M2 = new JMenu("MENU");
+        menu.add(mItem1);
+        menu.add(mItem2);
+        menu.add(mItem3);
 
-        JMenuItem G1 = new JMenuItem("Blue Panel");
-        JMenuItem G2 = new JMenuItem("Red Panel");
-        JMenuItem G3 = new JMenuItem("Exit");
+        menuBar.add(menu);
 
-        M2.add(G1);
-        M2.add(G2);
+        frame.add(menuBar, BorderLayout.NORTH);
 
-
-        MENU1.add(M2);
-
-        frame.add(P2, BorderLayout.CENTER);
-
-        G1.addActionListener(e -> {
+        mItem1.addActionListener(e -> {
             frame.getContentPane().removeAll();
-            frame.add(P1, BorderLayout.CENTER);
+            frame.add(Panel1, BorderLayout.CENTER);
+            frame.add(menuBar, BorderLayout.NORTH);
 
             frame.revalidate();
         });
 
-        G2.addActionListener(e -> {
+        mItem2.addActionListener(e -> {
             frame.getContentPane().removeAll();
-            frame.add(P2, BorderLayout.CENTER);
+            frame.add(Panel2, BorderLayout.CENTER);
+            frame.add(menuBar, BorderLayout.NORTH);
 
             frame.revalidate();
         });
 
-        G3.addActionListener(e -> {
+        mItem3.addActionListener(e -> {
             System.out.println("Closing...");
-
+            frame.add(menuBar, BorderLayout.NORTH);
+            System.exit(0);
         });
 
         frame.setVisible(true);
     }
-
 
     public static void main(String[] args) {
         new T4();
