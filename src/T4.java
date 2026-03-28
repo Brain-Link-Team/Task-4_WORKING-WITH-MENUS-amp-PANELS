@@ -4,6 +4,7 @@ import javax.swing.*;
 public class T4 {
 
     JFrame frame = new JFrame("T4");
+    JMenuBar menuBar;
 
     public T4() {
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -49,7 +50,7 @@ public class T4 {
     }
 
     JMenuBar menu() {
-        JMenuBar menuBar = new JMenuBar();
+        menuBar = new JMenuBar();
         JMenu menu = new JMenu("Images of Animals");
 
         JMenuItem mItem1 = new JMenuItem("Lion");
@@ -64,40 +65,29 @@ public class T4 {
 
         menuBar.add(menu);
 
-        mItem1.addActionListener(e -> {
-            frame.getContentPane().removeAll();
-            frame.add(panel("images/lion.jpg"), BorderLayout.CENTER);
-            frame.add(menuBar, BorderLayout.NORTH);
-
-            frame.revalidate();
-            frame.repaint();
-        });
-
-        mItem2.addActionListener(e -> {
-            frame.getContentPane().removeAll();
-            frame.add(panel("images/zebra.jpg"), BorderLayout.CENTER);
-            frame.add(menuBar, BorderLayout.NORTH);
-
-            frame.revalidate();
-            frame.repaint();
-        });
-
-        mItem3.addActionListener(e -> {
-            frame.getContentPane().removeAll();
-            frame.add(panel("images/wildDogs.jpg"), BorderLayout.CENTER);
-            frame.add(menuBar, BorderLayout.NORTH);
-
-            frame.revalidate();
-            frame.repaint();
-        });
-
-        mItem4.addActionListener(e -> {
-            System.out.println("Closing...");
-            frame.add(menuBar, BorderLayout.NORTH);
-            System.exit(0);
-        });
+        logic(mItem1, "images/lion.jpg", false);
+        logic(mItem2, "images/zebra.jpg", false);
+        logic(mItem3, "images/wildDogs.jpg", false);
+        logic(mItem4, "", true);
 
         return menuBar;
+    }
+
+    void logic(JMenuItem jitem, String path, boolean exit) {
+        if (!exit) {
+            jitem.addActionListener(e -> {
+                frame.getContentPane().removeAll();
+                frame.add(panel(path), BorderLayout.CENTER);
+                frame.add(menuBar, BorderLayout.NORTH);
+
+                frame.revalidate();
+                frame.repaint();
+            });
+        } else {
+            jitem.addActionListener(e -> {
+                System.exit(0);
+            });
+        }
     }
 
     public static void main(String[] args) {
